@@ -6,6 +6,7 @@ using DiscussionBoard.Models;
 using DiscussionBoard.Services;
 using Serilog;
 using Serilog.Formatting.Compact;
+using Microsoft.AspNetCore.Authorization;
 
 namespace DiscussionBoard
 {
@@ -54,6 +55,12 @@ namespace DiscussionBoard
             builder.Services.AddScoped<PostService>();
             builder.Services.AddScoped<IUserProfileService, UserProfileService>();
             builder.Services.AddScoped<IApplicationAuthorizationService, ApplicationAuthorizationService>();
+            builder.Services.AddAuthorization(options =>
+            {
+                options.AddPolicy(ApplicationAuthorizationPolicies.IsOwnerOrAdmin, policy =>
+                    policy.AddRequirements(new IsOwnerOrAdminRequirement()));
+            });
+            builder.Services.AddScoped<IAuthorizationHandler, IsOwnerOrAdminHandler>();
 
             var app = builder.Build();
 
