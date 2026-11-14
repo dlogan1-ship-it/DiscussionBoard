@@ -1,25 +1,28 @@
-using System.Security.Claims;
+using DiscussionBoard.Authorization;
 using DiscussionBoard.Models;
+using DiscussionBoard.Pages.Discussions;
 using DiscussionBoard.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace DiscussionBoard.Pages.Discussions
+namespace DiscussionBoard.Pages
 {
     [Authorize]
-    public class EditThreadModel : PageModel
+    public class ThreadEditModel : PageModel
     {
         private readonly DiscussionThreadService _threads;
+        private readonly IApplicationAuthorizationService _authorization;
 
         [BindProperty]
         public ThreadInput Input { get; set; } = new();
 
         public int ThreadId { get; private set; }
 
-        public EditThreadModel(DiscussionThreadService threads)
+        public ThreadEditModel(DiscussionThreadService threads, IApplicationAuthorizationService authorization)
         {
             _threads = threads;
+            _authorization = authorization;
         }
 
         public async Task<IActionResult> OnGetAsync(int id)
@@ -30,7 +33,7 @@ namespace DiscussionBoard.Pages.Discussions
                 return NotFound();
             }
 
-            if (!IsAuthor(thread))
+            if (!await _authorization.CanEditAsync(User, thread))
             {
                 return Forbid();
             }
@@ -48,7 +51,7 @@ namespace DiscussionBoard.Pages.Discussions
                 return NotFound();
             }
 
-            if (!IsAuthor(thread))
+            if (!await _authorization.CanEditAsync(User, thread))
             {
                 return Forbid();
             }
@@ -74,8 +77,5 @@ namespace DiscussionBoard.Pages.Discussions
 
             return RedirectToPage("/Discussions/Details", new { threadId = id });
         }
-
-        private bool IsAuthor(DiscussionThread thread) =>
-            thread.ApplicationUserId == User.FindFirstValue(ClaimTypes.NameIdentifier);
     }
 }

@@ -4,6 +4,7 @@ using DiscussionBoard.Models;
 using DiscussionBoard.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using DiscussionBoard.Authorization;
 
 namespace DiscussionBoard.Pages.Discussions
 {
@@ -11,20 +12,23 @@ namespace DiscussionBoard.Pages.Discussions
     {
         private readonly DiscussionThreadService _threads;
         private readonly PostService _posts;
+        private readonly IApplicationAuthorizationService _authorization;
 
         public DiscussionThread Discussion { get; private set; } = null!;
 
         public List<PostTreeBuilder.Node> Posts { get; private set; } = [];
 
-        public bool IsAuthor { get; private set; }
+        public bool CanEditThread { get; private set; }
 
         [BindProperty]
         public ReplyInput Input { get; set; } = new();
 
-        public DiscussionDetailsModel(DiscussionThreadService threads, PostService posts)
+        public DiscussionDetailsModel(DiscussionThreadService threads, PostService posts,
+            IApplicationAuthorizationService authorization)
         {
             _threads = threads;
             _posts = posts;
+            _authorization = authorization;
         }
 
         public async Task<IActionResult> OnGetAsync(int threadId)
@@ -80,7 +84,7 @@ namespace DiscussionBoard.Pages.Discussions
             }
 
             Discussion = thread;
-            IsAuthor = thread.ApplicationUserId == User.FindFirstValue(ClaimTypes.NameIdentifier);
+            CanEditThread = await _authorization.CanEditAsync(User, thread);
             Posts = PostTreeBuilder.Build(await _posts.GetForThreadAsync(threadId));
             return true;
         }

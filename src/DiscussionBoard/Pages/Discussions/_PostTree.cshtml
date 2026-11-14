@@ -1,4 +1,7 @@
 @model DiscussionBoard.Services.PostTreeBuilder.Node
+@using DiscussionBoard.Authorization
+@inject IApplicationAuthorizationService Authorization
+
 <article class="border rounded p-3 mb-3" aria-label="Post" data-post-id="@Model.Post.Id">
     <p class="mb-1">@Model.Post.Content</p>
     <small class="text-muted">
@@ -6,6 +9,13 @@
              class="rounded-circle img-fluid" style="width: 25px; height: 25px; object-fit: cover;" />
         @AuthorDisplay.Name(Model.Post.ApplicationUser) — @Model.Post.CreatedAt.ToLocalTime().ToString("g")
     </small>
+
+    @if (await Authorization.CanEditAsync(User, Model.Post))
+    {
+        <a class="btn btn-sm btn-outline-secondary mt-2" asp-page="/Discussions/EditPost"
+           asp-route-threadId="@Model.Post.DiscussionThreadId" asp-route-postId="@Model.Post.Id">Edit post</a>
+    }
+
     @if (User.Identity?.IsAuthenticated == true)
     {
         <details class="mt-2">
