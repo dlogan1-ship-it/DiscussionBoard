@@ -1,6 +1,5 @@
 using DiscussionBoard.Authorization;
 using DiscussionBoard.Models;
-using DiscussionBoard.Pages.Discussions;
 using DiscussionBoard.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -15,7 +14,7 @@ namespace DiscussionBoard.Pages
         private readonly IApplicationAuthorizationService _authorization;
 
         [BindProperty]
-        public ThreadInput Input { get; set; } = new();
+        public DiscussionEditViewModel Input { get; set; } = new();
 
         public int ThreadId { get; private set; }
 
@@ -39,7 +38,7 @@ namespace DiscussionBoard.Pages
             }
 
             ThreadId = id;
-            Input = new ThreadInput { Title = thread.Title, Content = thread.Content };
+            Input = new DiscussionEditViewModel { Title = thread.Title, Content = thread.Content };
             return Page();
         }
 

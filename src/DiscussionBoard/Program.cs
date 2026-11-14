@@ -69,7 +69,8 @@ namespace DiscussionBoard
             {
                 app.UseMigrationsEndPoint();
 
-                DevelopmentSeedService.SeedAsync(app.Services).GetAwaiter().GetResult();
+               // DevelopmentSeedService.SeedAsync(app.Services).GetAwaiter().GetResult();
+               await DevelopmentSeedService.SeedAsync(app.Services);
             }
             else
             {
@@ -91,19 +92,19 @@ namespace DiscussionBoard
             app.MapRazorPages()
                 .WithStaticAssets();
 
-            if (args.Contains("--bootstrap-admin", StringComparer.Ordinal))
-            {
-                if (!app.Environment.IsDevelopment())
-                {
-                    throw new InvalidOperationException("This bootstrap tool is Admin only.");
-                }
-
-                await AdminBootstrapper.BootstrapAsync(
-                    app.Services,
-                    app.Configuration["BootstrapAdmin:Email"]
-                );
-                return;
-            }
+            // if (args.Contains("--bootstrap-admin", StringComparer.Ordinal))
+            // {
+            //     if (!app.Environment.IsDevelopment())
+            //     {
+            //         throw new InvalidOperationException("This bootstrap tool is Admin only.");
+            //     }
+            //
+            //     await AdminBootstrapper.BootstrapAsync(
+            //         app.Services,
+            //         app.Configuration["BootstrapAdmin:Email"]
+            //     );
+            //     return;
+            // }
 
             app.Run();
         }
