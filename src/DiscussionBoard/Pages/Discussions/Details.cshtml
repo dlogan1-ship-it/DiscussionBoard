@@ -14,7 +14,7 @@
     <h1>@Model.Discussion.Title</h1>
     <small class="text-muted">
         <img src="@AuthorDisplay.Avatar(Model.Discussion.ApplicationUser)" alt="Avatar for @AuthorDisplay.Name(Model.Discussion.ApplicationUser)"
-             class="rounded-circle img-fluid" style="width: 25px; height: 25px; object-fit: cover;" />
+             class="rounded-circle img-fluid avatar avatar-sm" />
         Started by @AuthorDisplay.Name(Model.Discussion.ApplicationUser) — @Model.Discussion.CreatedAt.ToLocalTime().ToString("g")
     </small>
     <p class="mt-3">@Model.Discussion.Content</p>

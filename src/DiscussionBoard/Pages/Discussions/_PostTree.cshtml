@@ -6,7 +6,7 @@
     <p class="mb-1">@Model.Post.Content</p>
     <small class="text-muted">
         <img src="@AuthorDisplay.Avatar(Model.Post.ApplicationUser)" alt="Avatar for @AuthorDisplay.Name(Model.Post.ApplicationUser)"
-             class="rounded-circle img-fluid" style="width: 25px; height: 25px; object-fit: cover;" />
+             class="rounded-circle img-fluid avatar avatar-sm" />
         @AuthorDisplay.Name(Model.Post.ApplicationUser) — @Model.Post.CreatedAt.ToLocalTime().ToString("g")
     </small>
 

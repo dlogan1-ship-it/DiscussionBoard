@@ -16,7 +16,7 @@
     <div class="mb-3">
         <p class="mb-1">Current avatar</p>
         <img src="@AvatarCatalog.ImagePath(Model.CurrentAvatarId)" alt="Your current avatar"
-             class="rounded-circle" style="width: 64px; height: 64px; object-fit: cover;" />
+             class="rounded-circle avatar avatar-lg" />
     </div>
 
     <div class="mb-3">
@@ -34,7 +34,7 @@
                        value="@option.Id" id="avatar-@option.Id" />
                 <label class="form-check-label" for="avatar-@option.Id">
                     <img src="@AvatarCatalog.ImagePath(option.Id)" alt="@option.DisplayName avatar"
-                         class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;" />
+                         class="rounded-circle avatar avatar-md" />
                     @option.DisplayName
                 </label>
             </div>

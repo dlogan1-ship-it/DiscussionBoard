@@ -7,6 +7,7 @@ using DiscussionBoard.Services;
 using Serilog;
 using Serilog.Formatting.Compact;
 using Microsoft.AspNetCore.Authorization;
+using System.Security.Cryptography;
 
 namespace DiscussionBoard
 {
@@ -48,6 +49,9 @@ namespace DiscussionBoard
                 options.Conventions.AuthorizePage("/MyProfile");
             });
 
+            builder.Services.AddAntiforgery(options =>
+                options.Cookie.SecurePolicy = CookieSecurePolicy.Always);
+
             builder.Services.AddSingleton<ILogReader, JsonLogReader>();
 
             builder.Services.AddScoped<ForumService>();
@@ -62,7 +66,34 @@ namespace DiscussionBoard
             });
             builder.Services.AddScoped<IAuthorizationHandler, IsOwnerOrAdminHandler>();
 
+            builder.WebHost.ConfigureKestrel(options => options.AddServerHeader = false);
+
             var app = builder.Build();
+
+            app.Use(async (context, next) =>
+            {
+                var nonce = Convert.ToBase64String(RandomNumberGenerator.GetBytes(16));
+                context.Items["CspNonce"] = nonce;
+
+                var headers = context.Response.Headers;
+                headers["Content-Security-Policy"] =
+                    "default-src 'self'; " +
+                    $"script-src 'self' 'nonce-{nonce}'; " +
+                    "style-src 'self'; " +
+                    "img-src 'self' data:; " +
+                    "font-src 'self'; " +
+                    "connect-src 'self'; " +
+                    "object-src 'none'; " +
+                    "base-uri 'self'; " +
+                    "form-action 'self'; " +
+                    "frame-ancestors 'none'";
+                headers["X-Frame-Options"] = "DENY";
+                headers["X-Content-Type-Options"] = "nosniff";
+                headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+                headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()";
+
+                await next();
+            });
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
