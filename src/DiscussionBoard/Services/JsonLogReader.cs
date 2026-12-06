@@ -23,6 +23,11 @@ namespace DiscussionBoard.Services
 
         public IEnumerable<LogEntry> Read()
         {
+            if (!Directory.Exists(_logDirectory))
+            {
+                return [];
+            }
+
             string[] logFiles;
             List<LogEntry> logs = new List<LogEntry>();
 
