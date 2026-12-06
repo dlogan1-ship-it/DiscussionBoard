@@ -1,4 +1,5 @@
-﻿using DiscussionBoard.Authorization;
+﻿using System.Security.Claims;
+using DiscussionBoard.Authorization;
 using DiscussionBoard.Models;
 using DiscussionBoard.Services;
 using Microsoft.AspNetCore.Authorization;
@@ -12,16 +13,19 @@ namespace DiscussionBoard.Pages
     {
         private readonly PostService _posts;
         private readonly IApplicationAuthorizationService _authorization;
+        private readonly ILogger<EditPostModel> _logger;
 
         [BindProperty]
         public DiscussionEditViewModel Input { get; set; } = new();
 
         public int ThreadId { get; private set; }
 
-        public EditPostModel(PostService posts, IApplicationAuthorizationService authorization)
+        public EditPostModel(PostService posts, IApplicationAuthorizationService authorization,
+            ILogger<EditPostModel> logger)
         {
             _posts = posts;
             _authorization = authorization;
+            _logger = logger;
         }
 
         public async Task<IActionResult> OnGetAsync(int threadId, int postId)
@@ -34,6 +38,7 @@ namespace DiscussionBoard.Pages
 
             if (!await _authorization.CanEditAsync(User, post))
             {
+                LogEditDenied(postId, threadId);
                 return Forbid();
             }
 
@@ -52,6 +57,7 @@ namespace DiscussionBoard.Pages
 
             if (!await _authorization.CanEditAsync(User, post))
             {
+                LogEditDenied(postId, threadId);
                 return Forbid();
             }
 
@@ -75,6 +81,13 @@ namespace DiscussionBoard.Pages
             }
 
             return RedirectToPage("/Discussions/Details", new { threadId });
+        }
+
+        private void LogEditDenied(int postId, int threadId)
+        {
+            _logger.LogWarning(
+                "Edit denied for post {PostId} in thread {ThreadId} for user {UserId}",
+                postId, threadId, User.FindFirstValue(ClaimTypes.NameIdentifier));
         }
     }
 }
