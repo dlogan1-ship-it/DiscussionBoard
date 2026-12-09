@@ -1,0 +1,34 @@
+﻿@model DiscussionBoard.ViewModels.VoteButtonsViewModel
+@{
+    bool up = Model.Summary.UserVote == 1;
+    bool down = Model.Summary.UserVote == -1;
+    string label = Model.Target == DiscussionBoard.Services.VoteTarget.Discussion ? "discussion" : "post";
+}
+
+@* POST form, so the antiforgery token is added automatically *@
+<form method="post" asp-page="/Discussions/Details" asp-page-handler="Vote"
+      asp-route-threadId="@Model.ThreadId" class="d-inline-flex align-items-center gap-2 mt-2">
+    <input type="hidden" name="target" value="@Model.Target" />
+    <input type="hidden" name="targetId" value="@Model.TargetId" />
+
+    <button type="submit" name="value" value="1"
+            class="btn btn-sm @(up ? "btn-success" : "btn-outline-success")"
+            aria-label="Upvote this @label" aria-pressed="@(up ? "true" : "false")">
+        <i class="bi @(up ? "bi-hand-thumbs-up-fill" : "bi-hand-thumbs-up")" aria-hidden="true"></i>
+    </button>
+
+    <span class="fw-bold">
+        <span class="visually-hidden">Score:</span>@Model.Summary.Score
+    </span>
+
+    <button type="submit" name="value" value="-1"
+            class="btn btn-sm @(down ? "btn-danger" : "btn-outline-danger")"
+            aria-label="Downvote this @label" aria-pressed="@(down ? "true" : "false")">
+        <i class="bi @(down ? "bi-hand-thumbs-down-fill" : "bi-hand-thumbs-down")" aria-hidden="true"></i>
+    </button>
+
+    @if (up || down)
+    {
+        <span class="small text-body-secondary">You voted @(up ? "up" : "down")</span>
+    }
+</form>

@@ -2,13 +2,21 @@
 @using DiscussionBoard.Authorization
 @inject IApplicationAuthorizationService Authorization
 
-<article class="border rounded p-3 mb-3" aria-label="Post" data-post-id="@Model.Post.Id">
+@{
+    var postVotes = ViewData["PostVotes"] as Dictionary<int, DiscussionBoard.Services.VoteSummary>;
+    var summary = postVotes?.GetValueOrDefault(Model.Post.Id) ?? DiscussionBoard.Services.VoteSummary.Empty;
+}
+<article class="border rounded p-3 mb-3" aria-label="Post" data-post-id="@Model.Post.Id" id="post-@Model.Post.Id">
     <p class="mb-1">@Model.Post.Content</p>
     <small class="text-muted">
         <img src="@AuthorDisplay.Avatar(Model.Post.ApplicationUser)" alt="Avatar for @AuthorDisplay.Name(Model.Post.ApplicationUser)"
              class="rounded-circle img-fluid avatar avatar-sm" />
         @AuthorDisplay.Name(Model.Post.ApplicationUser) — @Model.Post.CreatedAt.ToLocalTime().ToString("g")
     </small>
+    <div>
+        <partial name="/Pages/Discussions/_VoteButtons.cshtml"
+                 model="new DiscussionBoard.ViewModels.VoteButtonsViewModel(Model.Post.DiscussionThreadId, DiscussionBoard.Services.VoteTarget.Post, Model.Post.Id, summary)" />
+    </div>
 
     @if (await Authorization.CanEditAsync(User, Model.Post))
     {

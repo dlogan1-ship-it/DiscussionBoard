@@ -55,6 +55,7 @@ namespace DiscussionBoard
             builder.Services.AddScoped<DiscussionThreadService>();
             builder.Services.AddScoped<PostService>();
             builder.Services.AddScoped<ApplicationStatisticsService>();
+            builder.Services.AddScoped<VoteService>();
             builder.Services.AddScoped<IUserProfileService, UserProfileService>();
             builder.Services.AddScoped<IApplicationAuthorizationService, ApplicationAuthorizationService>();
             builder.Services.AddAuthorization(options =>
