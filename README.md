@@ -345,3 +345,39 @@ CHECK GITHUB
 ```
 
 **Pull when you begin. Commit while you work. Push before you leave.**
+
+
+# Final Project Features
+
+## C. Discussion and Post Voting (Medium)
+- Logged-in users can upvote or downvote discussions and posts with thumbs-up/down buttons.
+- Clicking the same vote again removes it. Clicking the opposite vote changes it.
+- Shows the net score and the user's current vote.
+- Votes are stored in a new `Votes` table. Check constraints only allow values of 1 or -1.
+- The voter is taken from the login. Votes use POST with antiforgery tokens.
+- Code: `Models/Vote.cs`, `Services/VoteService.cs`, `Pages/Discussions/_VoteButtons.cshtml`, `Pages/Discussions/Details.cshtml.cs`
+- Migration: `AddVoting`
+
+## D. Application Statistics (Low)
+- The home page shows counts of registered users, forums, discussions, and posts.
+- Counts use database `COUNT` queries through `ApplicationStatisticsService`. Deleted content is not counted.
+- No database changes.
+
+## Dependencies
+- Bootstrap Icons 1.13.1 (stored locally in because the Content Security Policy blocks CDNs)
+
+## Migration and Deployment
+The `AddVoting` migration is applied automatically when the app starts.
+
+    docker compose up -d --build
+
+Data is retained in the named volumes across `docker compose down` and `docker compose up -d --build`.
+
+## Security Changes
+- Nginx `server_tokens off;` hides the Nginx version in the `Server` header that was found in the ZAP scan.
+
+## Testing
+
+    dotnet test
+
+New tests are in `tests/DiscussionBoard.Tests/Features/`.
