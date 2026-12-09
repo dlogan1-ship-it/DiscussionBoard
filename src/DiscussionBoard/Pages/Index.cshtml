@@ -4,7 +4,46 @@
     ViewData["Title"] = "Home page";
 }
 
-<div class="text-center">
+<div class="text-center mb-4">
     <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <p class="lead">A discussion board for sharing questions and ideas.</p>
 </div>
+
+<section aria-labelledby="stats-heading">
+    <h2 id="stats-heading" class="h4 text-center mb-3">Community statistics</h2>
+
+    <dl class="row row-cols-2 row-cols-md-4 g-3 text-center mb-0">
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-body">
+                    <dt class="fw-normal text-body-secondary">Registered users</dt>
+                    <dd class="fs-2 fw-bold mb-0">@Model.Statistics.UserCount</dd>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-body">
+                    <dt class="fw-normal text-body-secondary">Forums</dt>
+                    <dd class="fs-2 fw-bold mb-0">@Model.Statistics.ForumCount</dd>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-body">
+                    <dt class="fw-normal text-body-secondary">Discussions</dt>
+                    <dd class="fs-2 fw-bold mb-0">@Model.Statistics.DiscussionCount</dd>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-body">
+                    <dt class="fw-normal text-body-secondary">Posts</dt>
+                    <dd class="fs-2 fw-bold mb-0">@Model.Statistics.PostCount</dd>
+                </div>
+            </div>
+        </div>
+    </dl>
+</section>

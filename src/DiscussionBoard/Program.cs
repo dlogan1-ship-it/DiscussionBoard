@@ -51,10 +51,10 @@ namespace DiscussionBoard
                 options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest);
 
             builder.Services.AddSingleton<ILogReader, JsonLogReader>();
-
             builder.Services.AddScoped<ForumService>();
             builder.Services.AddScoped<DiscussionThreadService>();
             builder.Services.AddScoped<PostService>();
+            builder.Services.AddScoped<ApplicationStatisticsService>();
             builder.Services.AddScoped<IUserProfileService, UserProfileService>();
             builder.Services.AddScoped<IApplicationAuthorizationService, ApplicationAuthorizationService>();
             builder.Services.AddAuthorization(options =>
