@@ -1,0 +1,17 @@
+.git
+.env
+**/.env
+**/bin
+**/obj
+**/Data/*.db*
+**/Logs
+**/.idea
+**/.vs
+**/.vscode
+**/*.user
+**/TestResults
+**/node_modules
+*.zip
+**/Dockerfile*
+**/compose*
+**/docker-compose*
